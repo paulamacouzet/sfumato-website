@@ -1,14 +1,21 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useLanguage } from "./LanguageContext";
 import Image from "next/image";
+import { CommunityChatInvite } from "./CommunityChatInvite";
 
 export function SubscribeModal() {
   const { lang } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
+  const successHeadingRef = useRef<HTMLHeadingElement>(null);
+
+  // Move focus to the success heading so screen readers announce the new state.
+  useEffect(() => {
+    if (isOpen && status === "done") successHeadingRef.current?.focus();
+  }, [isOpen, status]);
 
   useEffect(() => {
     const checkHash = () => {
@@ -204,6 +211,7 @@ export function SubscribeModal() {
           </>
         ) : (
           <div style={{ animation: "sfFadeIn .4s ease both", display: "flex", flexDirection: "column", alignItems: "center", gap: "20px" }}>
+            <h2 ref={successHeadingRef} tabIndex={-1} className="sr-only">{t.successTitle}</h2>
             <div style={{ width: "100%", maxWidth: "340px", aspectRatio: "4/3", position: "relative" }}>
                <Image 
                  src={lang === "en" ? "/assets/Popup_tribu_ENG_v2.webp" : "/assets/tribe-success-es.webp"} 
@@ -215,6 +223,7 @@ export function SubscribeModal() {
             <p style={{ margin: 0, fontSize: "16px", lineHeight: 1.7, color: "#1A1A1A", textWrap: "pretty" }}>
               {t.successBody}
             </p>
+            <CommunityChatInvite lang={lang} />
           </div>
         )}
       </div>

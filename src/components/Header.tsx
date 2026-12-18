@@ -6,8 +6,33 @@ import { usePathname } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
 import Image from "next/image";
 
+// Plain <a>, not next/link: SubscribeModal opens on the native `hashchange`
+// event, which hash-only next/link navigation (pushState) never fires.
+function JoinButton({ label, compact = false }: { label: string; compact?: boolean }) {
+  return (
+    <a
+      href="#subscribe"
+      className="group inline-flex items-center min-h-[44px] focus-visible:outline-none"
+      style={{ color: "#FFFFFF" }}
+    >
+      <span
+        className="inline-flex items-center rounded-full border-[1.5px] border-[#1A1A1A] bg-[#1A1A1A] font-medium transition-colors duration-200 group-hover:bg-transparent group-hover:text-[#1A1A1A] group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[#1A1A1A]"
+        style={{
+          height: compact ? "32px" : "36px",
+          padding: compact ? "0 14px" : "0 20px",
+          fontSize: compact ? "13px" : "14px",
+          letterSpacing: "0.01em",
+        }}
+      >
+        {label}
+      </span>
+    </a>
+  );
+}
+
 export function Header() {
   const { lang, setLang, t } = useLanguage();
+  const joinLabel = lang === "en" ? "Join" : "Únete";
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const [hash, setHash] = useState("");
@@ -65,8 +90,12 @@ export function Header() {
         backdropFilter: "blur(8px)",
       }}
     >
-      <div style={{ maxWidth: "1320px", margin: "0 auto", padding: "20px 28px" }}>
+      <div style={{ maxWidth: "1320px", margin: "0 auto", padding: "20px 28px", position: "relative" }}>
         <div data-mq="desktop">
+          {/* Only on wide screens: between 768px and 1199px the nav grid is already full. */}
+          <div className="hidden min-[1200px]:block absolute right-[28px] top-1/2 -translate-y-1/2">
+            <JoinButton label={joinLabel} />
+          </div>
           <div
             style={{
               maxWidth: "880px",
@@ -178,7 +207,8 @@ export function Header() {
                   priority
                 />
               </Link>
-              <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                <JoinButton label={joinLabel} compact />
                 <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "12px" }}>
                   <button type="button" onClick={() => setLang("es")} style={getLangBtnStyle(lang === "es")}>
                     ES
