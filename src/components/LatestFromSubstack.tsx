@@ -123,7 +123,7 @@ export function LatestFromSubstack({ data }: { data: LatestData }) {
               role="region"
               aria-label={t.articlesLabel}
               tabIndex={0}
-              className="mt-6 flex md:grid md:grid-cols-4 flex-nowrap overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none gap-5 pb-4 md:pb-0 hide-scrollbar focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1A1A1A] rounded-[8px]"
+              className="relative mt-6 flex md:grid md:grid-cols-4 flex-nowrap overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none gap-5 pb-4 md:pb-0 hide-scrollbar focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1A1A1A] rounded-[8px]"
               style={{ WebkitOverflowScrolling: "touch" }}
             >
               {articles.map((a) => (
