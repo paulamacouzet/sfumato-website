@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Bocetos – franja de episodios</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#eee;margin:0;padding:24px;color:#222}
+h1{font-size:20px;margin:0 0 4px}.note{font-size:13px;color:#666;margin:0 0 24px}
+.opt{background:#fff;border:2px dashed #999;border-radius:12px;padding:16px;margin-bottom:36px}
+.opt>h2{font-size:17px;margin:0 0 4px}.opt>p.d{font-size:13px;color:#555;margin:0 0 14px}
+.box{border:1.5px solid #222;border-radius:10px;padding:10px;font-size:12px;color:#444;text-align:center}
+.hero{background:#f8f6ee;height:90px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.hero small{color:#999}
+.strip{background:#fff;border:1.5px solid #222;border-radius:10px;padding:14px;margin-top:10px}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.btn{border:1.5px solid #222;border-radius:999px;padding:5px 12px;font-size:12px}
+.btn.dark{background:#222;color:#fff}
+.row{display:flex;gap:10px;overflow:hidden}
+.card{flex:0 0 150px;border:1px solid #bbb;border-radius:8px;padding:6px;font-size:11px}
+.oval{height:70px;background:#c9c1a8;border-radius:50%;margin-bottom:6px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#555}
+.tag{display:inline-block;background:#eee;border-radius:4px;padding:1px 5px;font-size:10px;margin-bottom:3px}
+.feat{display:flex;gap:14px;align-items:center;text-align:left}
+.sq{flex:0 0 120px;height:120px;background:#8a7a55;color:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px}
+.lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#888;text-align:center}
+.rest{color:#aaa;font-size:11px;text-align:center;margin-top:8px}
+</style></head><body>
+<h1>Bocetos: franja de episodios debajo del hero</h1>
+<p class="note">Son bocetos sin diseño: fíjate en <b>qué va dónde</b>, no en colores ni letras. El hero es el mismo que tienes hoy, solo sin "Octubre 2026". Abajo de cada boceto sigue tu página igual (Series, Valores, The Society).</p>
+
+<div class="opt"><h2>A · Botones arriba + carrusel mezclado</h2>
+<p class="d">Primero, una fila con "Escucha Sfumato Podcast en…" y los botones. Debajo, un carrusel (se desliza de lado) con lo último que publicaste: episodios y artículos mezclados, cada uno con su etiqueta.</p>
+<div class="box hero">HERO igual que hoy (logo + párrafo 1 → párrafo 2)<small>ya sin "Octubre 2026"</small></div>
+<div class="strip">
+ <div class="lbl">Escucha Sfumato Podcast en</div>
+ <div class="btns"><span class="btn">Substack</span><span class="btn">Spotify</span><span class="btn">Apple Podcasts</span></div>
+ <div class="row">
+  <div class="card"><div class="oval">portada 2027</div><span class="tag">🎧 Episodio · Crónicas de habitar</span><br><b>Cinco siglos</b></div>
+  <div class="card"><div class="oval">collage</div><span class="tag">📖 Artículo</span><br><b>El péndulo…</b></div>
+  <div class="card"><div class="oval">collage</div><span class="tag">📖 Domingos de arte</span><br><b>Víctor Hugo…</b></div>
+  <div class="card"><div class="oval">collage</div><span class="tag">📖 Artículo</span><br><b>¿Vale la pena migrar?</b></div>
+ </div>
+ <div class="btns"><span class="btn">Ver todo en Substack →</span></div>
+</div></div>
+
+<div class="opt"><h2>B · Último episodio grande + artículos chiquitos</h2>
+<p class="d">El episodio más reciente se lleva el protagonismo, con la portada cuadrada y los botones para escucharlo ahí mismo. Debajo, una fila más discreta con los artículos recientes.</p>
+<div class="box hero">HERO igual que hoy<small>ya sin "Octubre 2026"</small></div>
+<div class="strip">
+ <div class="lbl">Nuevo episodio</div>
+ <div class="feat"><div class="sq">portada 1400×1400</div>
+  <div><span class="tag">Crónicas de habitar · 47 min</span><br><b style="font-size:15px">Cinco siglos</b><br><span style="font-size:12px;color:#555">Un viaje de 500 años por la historia del arte para entender hacia dónde soplan los vientos en 2027.</span>
+  <div class="btns" style="justify-content:flex-start"><span class="btn dark">▶ Spotify</span><span class="btn">Apple</span><span class="btn">Substack</span><span class="btn">Leer el artículo</span></div></div></div>
+ <div class="lbl" style="margin-top:14px">Lo último en Substack</div>
+ <div class="row"><div class="card"><div class="oval">collage</div><b>El péndulo…</b></div><div class="card"><div class="oval">collage</div><b>Víctor Hugo…</b></div><div class="card"><div class="oval">collage</div><b>Domingos de Arte 01</b></div></div>
+ <div class="rest">Cuando salga el episodio 2, este bloque se cambia solo.</div>
+</div></div>
+
+<div class="opt"><h2>C · Dos carriles: "Escucha" y "Lee"</h2>
+<p class="d">Dos filas con título: una solo de episodios (con botones de plataforma) y otra solo de artículos. Más ordenado, pero la página queda más larga.</p>
+<div class="box hero">HERO igual que hoy<small>ya sin "Octubre 2026"</small></div>
+<div class="strip">
+ <div class="lbl">🎧 Escucha</div>
+ <div class="btns"><span class="btn">Substack</span><span class="btn">Spotify</span><span class="btn">Apple Podcasts</span></div>
+ <div class="row"><div class="card"><div class="oval">portada 2027</div><b>Cinco siglos</b></div><div class="card" style="opacity:.4"><div class="oval">próximo</div>…</div></div>
+ <div class="lbl" style="margin-top:14px">📖 Lee</div>
+ <div class="row"><div class="card"><div class="oval">collage</div><b>El péndulo…</b></div><div class="card"><div class="oval">collage</div><b>Víctor Hugo…</b></div><div class="card"><div class="oval">collage</div><b>Domingos de Arte 01</b></div></div>
+</div></div>
+</body></html>
