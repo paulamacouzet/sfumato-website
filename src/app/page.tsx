@@ -29,7 +29,6 @@ export default function Home() {
       societyP2: "Ejercicios creativos",
       societyP3: "Notas de la comunidad",
       societyCta: "Únete a Sfumato Society",
-      date: "Octubre 2026",
       swipeHint: "Desliza para explorar →",
     },
     en: {
@@ -50,7 +49,6 @@ export default function Home() {
       societyP2: "Creative exercises",
       societyP3: "Community notes",
       societyCta: "Join Sfumato Society",
-      date: "October 2026",
       swipeHint: "Swipe to explore →",
     }
   };
@@ -63,7 +61,10 @@ export default function Home() {
     { img: `/assets/poster-domingo-${lang}.webp`, q: copy.c3q, p1: copy.c3p1, p2: copy.c3all, italic: false },
   ];
 
-  const [scrollProgress, setScrollProgress] = useState(0);
+  // How far the hero has been scrolled, in viewport heights (vh).
+  // Thresholds below are absolute vh distances so the paragraph crossfade
+  // happens at the same scroll point it always did.
+  const [scrolledVh, setScrolledVh] = useState(0);
   const [mounted, setMounted] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
 
@@ -72,12 +73,11 @@ export default function Home() {
     const handleScroll = () => {
       if (!heroRef.current) return;
       const rect = heroRef.current.getBoundingClientRect();
-      const heroHeight = rect.height;
-      const scrollableDistance = heroHeight - window.innerHeight;
-      
+      const scrollableDistance = rect.height - window.innerHeight;
+
       if (scrollableDistance > 0) {
-        const progress = Math.max(0, Math.min(1, -rect.top / scrollableDistance));
-        setScrollProgress(progress);
+        const scrolled = Math.max(0, Math.min(scrollableDistance, -rect.top));
+        setScrolledVh((scrolled / window.innerHeight) * 100);
       }
     };
 
@@ -86,21 +86,16 @@ export default function Home() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Calculate Opacities for 3-step animation
-  const p1Opacity = scrollProgress < 0.25 ? 1 : Math.max(0, 1 - (scrollProgress - 0.25) * 10);
-  
-  const fade_in_p2 = Math.min(1, (scrollProgress - 0.3) * 10);
-  const fade_out_p2 = scrollProgress < 0.6 ? 1 : Math.max(0, 1 - (scrollProgress - 0.6) * 10);
-  const p2Opacity = Math.min(Math.max(0, fade_in_p2), fade_out_p2);
-  
-  const dateOpacity = scrollProgress < 0.66 ? 0 : Math.min(1, (scrollProgress - 0.66) * 10);
-  
-  const hero2Opacity = Math.max(0, 1 - Math.abs(scrollProgress - 0.33) * 10) + Math.max(0, 1 - Math.abs(scrollProgress - 0.66) * 10);
+  // Two-step animation: paragraph 1 -> paragraph 2, then paragraph 2 holds
+  // for about half a screen before the hero releases (hero height 230vh).
+  const p1Opacity = scrolledVh < 50 ? 1 : Math.max(0, 1 - (scrolledVh - 50) / 20);
+  const p2Opacity = Math.max(0, Math.min(1, (scrolledVh - 60) / 20));
+  const hero2Opacity = Math.max(0, 1 - Math.abs(scrolledVh - 66) / 20);
 
   return (
     <main style={{ width: "100%" }}>
       {/* Hero Section */}
-      <section ref={heroRef} className="mt-[-80px] md:mt-[-90px]" style={{ width: "100%", height: "300vh", position: "relative" }}>
+      <section ref={heroRef} className="mt-[-80px] md:mt-[-90px]" style={{ width: "100%", height: "230vh", position: "relative" }}>
         
         {/* Sticky Container */}
         <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col items-center justify-start bg-[#f8f6ee] pt-[160px] md:pt-[180px] pb-[40px]">
@@ -157,7 +152,7 @@ export default function Home() {
                   style={{ 
                     opacity: p1Opacity, 
                     transition: "opacity 0.1s ease-out", 
-                    pointerEvents: scrollProgress < 0.5 ? "auto" : "none",
+                    pointerEvents: scrolledVh < 60 ? "auto" : "none",
                     textShadow: "0 0 20px #f8f6ee, 0 0 40px #f8f6ee"
                   }}
                 >
@@ -170,33 +165,13 @@ export default function Home() {
                   style={{ 
                     opacity: p2Opacity, 
                     transition: "opacity 0.1s ease-out", 
-                    pointerEvents: scrollProgress >= 0.3 && scrollProgress <= 0.6 ? "auto" : "none",
+                    pointerEvents: scrolledVh >= 60 ? "auto" : "none",
                     textShadow: "0 0 20px #f8f6ee, 0 0 40px #f8f6ee"
                   }}
                 >
                   {copy.heroP2}
                 </p>
                 
-                {/* Launch Date */}
-                <div 
-                  className="absolute inset-x-0 top-0 flex justify-center"
-                  style={{ 
-                    opacity: dateOpacity, 
-                    transform: `scale(${0.9 + dateOpacity * 0.1}) translateY(${20 * (1 - dateOpacity)}px)`,
-                    transition: "opacity 0.1s ease-out, transform 0.1s ease-out", 
-                    pointerEvents: scrollProgress > 0.6 ? "auto" : "none" 
-                  }}
-                >
-                  <div className="w-[320px] h-[70px] md:w-[540px] md:h-[120px] relative">
-                    <Image 
-                      src={lang === "es" ? "/assets/Octubre2026_ESP_v2.webp" : "/assets/October2026_ENG_v2.webp"} 
-                      alt={copy.date} 
-                      fill 
-                      style={{ objectFit: "contain" }} 
-                    />
-                  </div>
-                </div>
-
               </div>
 
             </div>
