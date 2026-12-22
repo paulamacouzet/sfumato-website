@@ -1,12 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
+import { useLanguage } from "./LanguageContext";
+import { CommunityChatInvite } from "./CommunityChatInvite";
 
 export function HomeSubscribe() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
 
-  const lang = typeof window !== 'undefined' ? localStorage.getItem("sfumato-lang") : "es";
+  const { lang } = useLanguage();
   
   const COPY = {
     es: {
@@ -105,7 +107,10 @@ export function HomeSubscribe() {
             )}
 
             {status === "done" && (
-              <p style={{ marginTop: "28px", fontSize: "15px", fontWeight: 500, animation: "sfFadeIn .3s ease both" }}>{t.thanks}</p>
+              <div style={{ marginTop: "28px", display: "flex", flexDirection: "column", alignItems: "center", gap: "16px", animation: "sfFadeIn .3s ease both" }}>
+                <p role="status" style={{ margin: 0, fontSize: "15px", fontWeight: 500 }}>{t.thanks}</p>
+                <CommunityChatInvite lang={lang} />
+              </div>
             )}
 
             {status === "error" && (

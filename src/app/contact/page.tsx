@@ -2,6 +2,14 @@
 
 import React, { useState } from "react";
 import { useLanguage } from "../../components/LanguageContext";
+import { LINKS } from "../../lib/podcast-links";
+
+const CHANNELS = [
+  { label: "Instagram", value: "@sfumatosociety", href: LINKS.instagram },
+  { label: "Substack", value: "sfumatosociety", href: LINKS.substackHome },
+  { label: "Spotify", value: "Sfumato Podcast", href: LINKS.spotifyShow },
+  { label: "Apple Podcasts", value: "Sfumato Podcast", href: LINKS.applePodcasts },
+];
 
 export default function Contact() {
   const { lang } = useLanguage();
@@ -88,42 +96,27 @@ export default function Contact() {
             <a href="mailto:paulamacouzet@gmail.com" className="absolute inset-0 opacity-0 cursor-pointer" aria-label="Send email" />
           </button>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "16px" }}>
-            <a
-              href="https://www.instagram.com/sfumatosociety/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:bg-[#FAFAFA]"
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "6px",
-                padding: "20px 22px",
-                border: "1.5px solid #1A1A1A",
-                borderRadius: "24px",
-                transition: "background .24s ease",
-              }}
-            >
-              <span style={{ fontSize: "12px", letterSpacing: "0.14em", textTransform: "uppercase", color: "#555555" }}>Instagram</span>
-              <span style={{ fontSize: "15px", fontWeight: 500 }}>@sfumatosociety ↗</span>
-            </a>
-            <a
-              href="https://sfumatosociety.substack.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:bg-[#FAFAFA]"
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "6px",
-                padding: "20px 22px",
-                border: "1.5px solid #1A1A1A",
-                borderRadius: "24px",
-                transition: "background .24s ease",
-              }}
-            >
-              <span style={{ fontSize: "12px", letterSpacing: "0.14em", textTransform: "uppercase", color: "#555555" }}>Substack</span>
-              <span style={{ fontSize: "15px", fontWeight: 500 }}>sfumatosociety ↗</span>
-            </a>
+            {CHANNELS.map((c) => (
+              <a
+                key={c.label}
+                href={c.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:bg-[#FAFAFA]"
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "6px",
+                  padding: "20px 22px",
+                  border: "1.5px solid #1A1A1A",
+                  borderRadius: "24px",
+                  transition: "background .24s ease",
+                }}
+              >
+                <span style={{ fontSize: "12px", letterSpacing: "0.14em", textTransform: "uppercase", color: "#555555" }}>{c.label}</span>
+                <span style={{ fontSize: "15px", fontWeight: 500 }}>{c.value} ↗</span>
+              </a>
+            ))}
           </div>
           <div
             style={{

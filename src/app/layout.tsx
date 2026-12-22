@@ -9,13 +9,16 @@ const poppins = Poppins({
   style: ["normal", "italic"],
 });
 
+const SITE_DESCRIPTION =
+  "¡Ya salió Sfumato Podcast! Crónicas de ciudades, citas a destiempo con mentes creativas de otros siglos y domingos para mirar el arte más de cerca. Escúchalo en Spotify, Apple Podcasts y Substack.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.sfumatosociety.com"),
   title: {
     default: "Sfumato Society",
     template: "%s | Sfumato Society",
   },
-  description: "Un espacio para mirar el arte más de cerca, historias de personas que se atrevieron a crear diferente y conversaciones con mentes creativas.",
+  description: SITE_DESCRIPTION,
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -27,7 +30,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Sfumato Society",
-    description: "Un espacio para mirar el arte más de cerca, historias de personas que se atrevieron a crear diferente y conversaciones con mentes creativas.",
+    description: SITE_DESCRIPTION,
     url: "https://www.sfumatosociety.com",
     siteName: "Sfumato Society",
     images: [
@@ -44,7 +47,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Sfumato Society",
-    description: "Un espacio para mirar el arte más de cerca, historias de personas que se atrevieron a crear diferente y conversaciones con mentes creativas.",
+    description: SITE_DESCRIPTION,
     images: ["/og-image.jpg"],
   },
 };
